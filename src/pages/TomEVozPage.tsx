@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { SearchButton } from "@/components/SearchButton";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PageHero } from "@/components/PageHero";
+import { AvisoEtfs } from "@/components/AvisoEtfs";
 import { sidebarNavClass, sidebarGroupLabelClass, sidebarItemClass } from "@/components/sidebarNav";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -245,6 +246,7 @@ export default function TomEVozPage() {
 
         <main className="flex-1 py-8 pl-0 md:pl-8 min-w-0 overflow-hidden max-w-4xl">
           <TomEVoz />
+          <AvisoEtfs className="border-t mt-10 pt-6" />
         </main>
       </div>
     </div>

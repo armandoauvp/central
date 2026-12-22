@@ -8,6 +8,7 @@ import { JornadaHeroi } from "@/components/widgets/JornadaHeroi";
 import { AIFood } from "@/components/widgets/AIFood";
 import { MarcaLogos } from "@/components/widgets/MarcaLogos";
 import { GlobalNav } from "@/components/GlobalNav";
+import { AvisoEtfs } from "@/components/AvisoEtfs";
 import { MenusSuperiores } from "@/components/widgets/MenusSuperiores";
 import { MenusLaterais } from "@/components/widgets/MenusLaterais";
 import { Icones } from "@/components/widgets/Icones";
@@ -2141,6 +2142,8 @@ export function LivroResponsivo() {
 
           <Separator />
           <section id="ai-food"><AIFood /></section>
+
+          <AvisoEtfs className="border-t mt-10 pt-6" />
 
           <div className="h-16" />
         </main>

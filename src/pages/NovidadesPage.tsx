@@ -19,7 +19,8 @@ const anchorId = (n: NovidadeMensal) => `mes-${mesNumero(n.mes)}-${n.ano}`;
 /* Dados estáticos — calculados uma vez fora do componente. */
 const mesIds = novidadesMensais.map(anchorId);
 const totalAtualizacoes = novidadesMensais.reduce((acc, n) => acc + n.items.length, 0);
-const spoilersNoRadar = novidadesMensais[0]?.spoiler.length ?? 0;
+/* Mês parcial ainda não tem spoiler: vale o da última edição que trouxe. */
+const spoilersNoRadar = novidadesMensais.find((n) => n.spoiler.length > 0)?.spoiler.length ?? 0;
 
 // ─── Scroll reveal (mesmo padrão do Hub/TimePage) ───────────────────────────
 
@@ -173,7 +174,7 @@ export default function NovidadesPage() {
                     <h2 className="text-lg font-bold font-anek text-foreground leading-tight">
                       {n.mes} de {n.ano}
                     </h2>
-                    <p className="text-[11px] text-muted-foreground font-roboto">{n.items.length} atualizações</p>
+                    <p className="text-[11px] text-muted-foreground font-roboto">{n.items.length} {n.items.length === 1 ? "atualização" : "atualizações"}</p>
                   </div>
                   {i === 0 && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold font-roboto uppercase tracking-wider text-primary">

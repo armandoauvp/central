@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   Monitor, Library, Video, Palette, MessageSquareQuote, MessagesSquare,
   Tractor, Clapperboard, Sparkles, Handshake, HeartHandshake, PartyPopper,
-  Baby, Smartphone, NotebookPen, CreditCard, School,
+  Baby, Smartphone, NotebookPen, CreditCard, School, Bot, Briefcase, FileText, Package, Compass, Mail,
 } from "lucide-react";
 import type { TagTone } from "@/components/widgets/Tag";
 
@@ -283,19 +283,56 @@ export const marcos: Marco[] = [
     ],
   },
   {
-    // Destino anunciado na edição de setembro, ainda sem data — a âncora
-    // só o posiciona na trilha e a interface mostra "em breve".
     id: "giro-rio",
     icon: Video,
     titulo: "Giro Itinerante · Rio de Janeiro",
-    quando: "Em breve",
-    periodo: "Em breve",
-    data: "2026-11-20",
-    semData: true,
-    status: "planejado",
+    quando: "19 de novembro de 2026",
+    periodo: "Nov",
+    data: "2026-11-19",
+    status: "concluido",
     tone: "brick",
     descricao:
-      "A tão pedida parada carioca: o próximo destino do Giro da Bolsa Itinerante já está definido.",
+      "A tão pedida parada carioca: o Giro da Bolsa foi gravado ao vivo no Rio de Janeiro, com a comunidade na plateia.",
+    detalhes: [
+      "Quinta parada do Giro Itinerante",
+      "Gravação ao vivo, já disponível no YouTube",
+    ],
+    href: "https://www.youtube.com/watch?v=pBxto4assJ4",
+  },
+  {
+    id: "sardinha-ai",
+    icon: Bot,
+    titulo: "Sardinha AI",
+    quando: "Novembro de 2026",
+    periodo: "Nov",
+    data: "2026-11-15",
+    status: "concluido",
+    tone: "info",
+    descricao:
+      "O tutor de IA da AUVP Escola: um chat dentro das aulas para tirar dúvidas de conteúdo sem perder o ritmo dos estudos.",
+    detalhes: [
+      "Alimentada com a grade principal da Escola e o dicionário de mercado",
+      "Disponível no canto inferior direito de qualquer aula",
+      "Complementa a Comunidade e o suporte, sem substituir nenhum dos dois",
+    ],
+    href: "https://www.aulasauvp.com.br/path-player?courseid=auvp&unit=665dd5ac62d0ad7e11013a9fUnit",
+  },
+  {
+    id: "mastermind",
+    icon: Briefcase,
+    titulo: "1º Mastermind da AUVP Negócios",
+    quando: "25 de novembro de 2026",
+    periodo: "Nov",
+    data: "2026-11-25",
+    status: "concluido",
+    tone: "graphite",
+    descricao:
+      "Raul Sena reuniu uma turma de empresários para uma aula prática e direta ao ponto, na estreia do Mastermind da AUVP Negócios.",
+    detalhes: [
+      "Aprendizados e cases reais para aplicar no próprio negócio",
+      "Novas edições a caminho — interessados se inscrevem na página da AUVP Negócios",
+    ],
+    href: "https://www.auvpnegocios.com.br/",
   },
   {
     id: "encantamento",
@@ -332,6 +369,7 @@ export const marcos: Marco[] = [
       "Palestrantes como Arthur Bender, Lara Brenner, Edson Castro, Carlos Busch e Marcelo Flora (BTG Pactual)",
       "Ingressos esgotados — vendas encerradas em outubro",
       "Desafio Extraoficial da Baguncinha 2026 para quem esteve presente",
+      "Certificados de participação das palestras liberados por e-mail",
     ],
   },
   {
@@ -369,12 +407,85 @@ export const marcos: Marco[] = [
     ],
   },
   {
+    // Entregas internas: datas do histórico dos repositórios e da Vercel. Sem `href` de
+    // propósito — a Central é pública e o endereço delas não deve aparecer.
+    id: "relatorios-consultoria",
+    icon: FileText,
+    titulo: "Ferramenta de relatórios da Consultoria",
+    quando: "Setembro de 2026",
+    periodo: "Set",
+    data: "2026-09-09",
+    status: "concluido",
+    tone: "green",
+    descricao:
+      "Entrega interna: os relatórios e apresentações dos clientes passam a ser preenchidos no navegador e exportados prontos, na identidade de cada segmento.",
+    detalhes: [
+      "Modelos para Consultoria, Alta Renda, Private e Assessoria",
+      "Relatório mensal, diagnóstico de carteira, macroeconômico e apresentações",
+      "Escolha de páginas e gráficos gerados na própria ferramenta",
+    ],
+  },
+  {
+    id: "central-logistica",
+    icon: Package,
+    titulo: "Central de logística e presentes",
+    quando: "Outubro de 2026",
+    periodo: "Out",
+    data: "2026-10-19",
+    status: "concluido",
+    tone: "olive",
+    descricao:
+      "Entrega interna: Relacionamento, Financeiro e Logística na mesma ferramenta, do pedido do presente à entrega ao cliente.",
+    detalhes: [
+      "Catálogo de presentes e solicitação em etapas",
+      "Fila de compras, recebimento e expedição",
+      "Integração com o Tiny para pedidos e estoque",
+    ],
+  },
+  {
+    id: "central-novos-negocios",
+    icon: Compass,
+    titulo: "Central de Novos Negócios",
+    quando: "Dezembro de 2026",
+    periodo: "Dez",
+    data: "2026-12-09",
+    status: "concluido",
+    tone: "amber",
+    descricao:
+      "Entrega interna: os materiais de venda e atendimento dos closers num lugar só, gerados a partir de uma fonte única de informações.",
+    detalhes: [
+      "Biblioteca de apresentações, guias e lâminas de produto",
+      "Jornada da venda por etapas (beta)",
+      "Base pesquisável de taxas, prazos e condições",
+      "Links e QR Codes identificados por closer",
+    ],
+  },
+  {
+    id: "assinatura-email",
+    icon: Mail,
+    titulo: "Gerador de assinatura de e-mail",
+    quando: "17 de dezembro de 2026",
+    periodo: "Dez",
+    data: "2026-12-17",
+    status: "concluido",
+    tone: "blue",
+    descricao:
+      "Entrega interna: a assinatura de e-mail da AUVP num padrão só — a pessoa preenche os dados, confere a prévia e copia pronta.",
+    detalhes: [
+      "Marca oficial já embutida na assinatura",
+      "Passo a passo para Gmail, Outlook e Apple Mail",
+    ],
+  },
+  {
+    // Segue em desenvolvimento na edição de novembro, sem data anunciada —
+    // a âncora só o mantém à frente dos demais "Em breve".
     id: "super-app",
     icon: Smartphone,
     titulo: "Super App da AUVP",
-    quando: "Dezembro de 2026",
-    periodo: "Dez",
-    data: "2026-12-01",
+    quando: "Em breve",
+    periodo: "Em breve",
+    data: "2026-12-31",
+    semData: true,
     status: "planejado",
     tone: "violet",
     descricao:

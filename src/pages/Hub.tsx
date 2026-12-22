@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { TeamPhoto } from "@/components/TeamPhoto";
 import { lpScreenshots } from "@/assets/lps";
-import { novidadeArtes } from "@/assets/novidades";
+import { novidadeArtes, novidadeArtesTela } from "@/assets/novidades";
 import { cn, publicUrl } from "@/lib/utils";
 import {
   Accordion,
@@ -255,6 +255,8 @@ interface MuralCard {
    * screenshots de LP recebem.
    */
   capa?: boolean;
+  /** A capa é uma tela do produto: recorta a partir do canto superior esquerdo. */
+  tela?: boolean;
 }
 
 /**
@@ -274,6 +276,7 @@ const muralNovidades: MuralCard[] = novidadesDestaque.map((d) => ({
   link: d.link,
   img: d.imagem ? novidadeArtes[d.imagem] ?? lpScreenshots[d.imagem] : undefined,
   capa: !!(d.imagem && novidadeArtes[d.imagem]),
+  tela: !!(d.imagem && novidadeArtesTela.has(d.imagem)),
 }));
 
 function MuralNovidadesCarousel({ items }: { items: MuralCard[] }) {
@@ -313,11 +316,15 @@ function MuralNovidadesCarousel({ items }: { items: MuralCard[] }) {
                   {item.img && item.capa ? (
                     /* Capa própria da entrega: paisagem, com título no centro.
                        Preenche o painel por corte (como a screenshot de LP),
-                       recortada a partir do centro — é onde o título mora. */
+                       recortada a partir do centro — é onde o título mora —
+                       ou do canto superior esquerdo, quando é uma tela. */
                     <img
                       src={item.img}
                       alt=""
-                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-apple sm:group-hover:scale-[1.03]"
+                      className={cn(
+                        "h-full w-full object-cover transition-transform duration-500 ease-apple sm:group-hover:scale-[1.03]",
+                        item.tela ? "object-left-top" : "object-center"
+                      )}
                     />
                   ) : item.img ? (
                     <img
