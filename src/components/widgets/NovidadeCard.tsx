@@ -24,7 +24,14 @@ export function NovidadeCard({ item }: { item: NovidadeItem }) {
       </span>
       <div className="flex-1 min-w-0 space-y-3">
         <div>
-          <p className="font-bold font-anek text-foreground text-sm mb-1 leading-snug">{item.titulo}</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold font-anek text-foreground text-sm mb-1 leading-snug">
+            <span>{item.titulo}</span>
+            {item.interna && (
+              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold font-roboto uppercase tracking-wider text-primary">
+                Entrega interna
+              </span>
+            )}
+          </p>
           <p className="text-xs font-roboto text-muted-foreground leading-relaxed">{item.descricao}</p>
         </div>
 

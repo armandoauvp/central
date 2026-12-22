@@ -2,6 +2,7 @@ import React from "react";
 import { GlobalNav } from "@/components/GlobalNav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SearchButton } from "@/components/SearchButton";
+import { AvisoEtfs } from "@/components/AvisoEtfs";
 import { cn } from "@/lib/utils";
 
 /**
@@ -79,6 +80,7 @@ export function PageShell({
           <p className="text-xs text-muted-foreground/80 font-roboto text-center mt-1">
             Orgulhosamente feito sob o Sol escaldante de Goiás ☀️
           </p>
+          <AvisoEtfs className="mt-3" />
         </div>
       </footer>
     </div>
