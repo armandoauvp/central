@@ -10,6 +10,12 @@ interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
 
+/** Componentes do Design System, lidos do código por scripts/ai-food/vite-plugin.ts. */
+declare module "virtual:ai-food/catalogo" {
+  const catalogo: import("./lib/ai-food/tipos").ComponenteCatalogo[];
+  export default catalogo;
+}
+
 declare module "*.css";
 
 declare module "*.jpg" {
