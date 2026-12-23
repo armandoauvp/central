@@ -9,6 +9,9 @@ const texto = z.string().trim().min(1).max(400);
 const data = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "use AAAA-MM-DD");
 const formato = z.enum(["moeda", "inteiro", "percentual", "nota"]);
 
+/** Só entram na mesma comparação números que medem a mesma coisa. */
+const medida = z.enum(["vendas", "leads", "uso"]);
+
 const indicador = z
   .object({
     rotulo: texto,
@@ -19,8 +22,10 @@ const indicador = z
     detalhe: texto.optional(),
     periodo: texto,
     fonte: texto,
-    /** Número que aparece no card do produto. */
+    /** Número que representa o produto na lista. */
     destaque: z.boolean().optional(),
+    /** Medida em que este número é comparado com o dos outros produtos. */
+    comparar: medida.optional(),
   })
   .strict();
 
@@ -29,7 +34,21 @@ const serie = z
     titulo: texto,
     formato,
     fonte: texto,
-    pontos: z.array(z.object({ rotulo: texto, valor: z.number().finite().nonnegative() }).strict()).min(2).max(36),
+    /** "categorias" não tem ordem no tempo: não ganha linha, acumulado nem variação. */
+    tipo: z.enum(["mensal", "categorias"]),
+    pontos: z
+      .array(
+        z
+          .object({
+            rotulo: texto,
+            valor: z.number().finite().nonnegative(),
+            /** Mês incompleto: a tela não calcula variação sobre ele. */
+            parcial: z.boolean().optional(),
+          })
+          .strict(),
+      )
+      .min(2)
+      .max(36),
   })
   .strict();
 
@@ -92,6 +111,7 @@ export type Resultados = z.infer<typeof esquemaResultados>;
 export type Produto = Resultados["produtos"][number];
 export type Indicador = Produto["indicadores"][number];
 export type Pessoa = Produto["pessoas"][number];
+export type Medida = z.infer<typeof medida>;
 export type Formato = z.infer<typeof formato>;
 export type ResumoDashboard = z.infer<typeof esquemaResumo>;
 

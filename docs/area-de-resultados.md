@@ -16,6 +16,18 @@ Ambiente interno, protegido por senha, para resultados e dashboards do time. A s
 
 **Trocar a senha** encerra todas as sessões abertas. É assim que se corta o acesso de quem não deve mais entrar.
 
+## O que a tela mostra
+
+| Vista | Para quê |
+|---|---|
+| Panorama | Compara vendas, leads ou uso em barras ou bolhas. Dá para tirar um produto da comparação e ver os outros de perto |
+| Mês a mês | Cada série em colunas, linha, acumulado ou tabela |
+| Pessoas | Em que produtos cada pessoa atua ou já atuou, sem número por pessoa |
+| Todos os números | Tabela com busca, período e fonte |
+| CSAT e NPS | Resumo dos dashboards da Escola |
+
+A vista e o produto abertos ficam no endereço (`?vista=` e `?produto=`), então dá para mandar o link direto para quem tem a senha.
+
 ## Atualizar os resultados
 
 Envie um novo `resultados.json` no lugar do anterior. Não precisa publicar o site de novo: a tela lê o arquivo a cada abertura. Se houver erro, ela mostra o campo a corrigir.
@@ -23,7 +35,9 @@ Envie um novo `resultados.json` no lugar do anterior. Não precisa publicar o si
 O formato está em `api/_lib/formato.ts`, e `src/test/resultados-ficticios.ts` é um exemplo com dados inventados:
 
 - `valor` é sempre número (`1234.5`, sem "R$"); `formato` é `moeda`, `inteiro`, `percentual` ou `nota`;
-- todo indicador leva `periodo` e `fonte`; `destaque: true` marca o número que aparece no card;
+- todo indicador leva `periodo` e `fonte`; `destaque: true` marca o número que representa o produto;
+- `comparar` (`vendas`, `leads` ou `uso`) põe o número na comparação do Panorama. Use em um número por medida em cada produto;
+- em `series`, `tipo` é `mensal` ou `categorias` (só a mensal ganha linha, acumulado e variação), e `parcial: true` marca mês incompleto;
 - em `pessoas`, `situacao` é `atua` ou `atuou`, e `time` é o id de `src/data/time.ts`, para usar a foto.
 
 ## Dashboards da Escola (CSAT e NPS)

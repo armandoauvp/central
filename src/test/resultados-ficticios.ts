@@ -12,11 +12,21 @@ export const resultadosFicticios: Resultados = {
       situacao: "ativo",
       resumo: "Produto inventado para os testes.",
       indicadores: [
-        { rotulo: "Vendas", valor: 1234.5, formato: "moeda", periodo: "Janeiro", fonte: "teste", destaque: true },
+        { rotulo: "Vendas", valor: 1234.5, formato: "moeda", periodo: "Janeiro", fonte: "teste", destaque: true, comparar: "vendas" },
         { rotulo: "Leads", valor: 10, formato: "inteiro", periodo: "Janeiro", fonte: "teste" },
       ],
       series: [
-        { titulo: "Leads por mês", formato: "inteiro", fonte: "teste", pontos: [{ rotulo: "Jan", valor: 4 }, { rotulo: "Fev", valor: 6 }] },
+        {
+          titulo: "Leads por mês",
+          formato: "inteiro",
+          fonte: "teste",
+          tipo: "mensal",
+          pontos: [
+            { rotulo: "Jan", valor: 4 },
+            { rotulo: "Fev", valor: 6 },
+            { rotulo: "Mar", valor: 3, parcial: true },
+          ],
+        },
       ],
       entregas: ["Entrega inventada."],
       pessoas: [
@@ -30,8 +40,10 @@ export const resultadosFicticios: Resultados = {
       grupo: "Grupo B",
       situacao: "encerrado",
       resumo: "Outro produto inventado.",
-      indicadores: [],
-      pessoas: [],
+      indicadores: [
+        { rotulo: "Vendas antigas", valor: 400, formato: "moeda", periodo: "2025", fonte: "teste", comparar: "vendas" },
+      ],
+      pessoas: [{ nome: "Fulana de Tal", papel: "Apoio", situacao: "atuou" }],
     },
   ],
 };

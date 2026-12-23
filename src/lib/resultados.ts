@@ -1,7 +1,7 @@
 /** Conversa com api/resultados/*, que só existe na versão da Vercel. */
 import type { Dashboard, Formato, Indicador, Resultados } from "../../api/_lib/formato";
 
-export type { Dashboard, Formato, Indicador, Pessoa, Produto, Resultados } from "../../api/_lib/formato";
+export type { Dashboard, Formato, Indicador, Medida, Pessoa, Produto, Resultados } from "../../api/_lib/formato";
 
 export const URL_RESULTADOS_VERCEL = "https://central-produtos.vercel.app/resultados";
 
@@ -87,6 +87,10 @@ export function formatar(valor: number, formato: Formato): string {
   if (formato === "percentual") return `${comCasas(0, 1).format(valor)}%`;
   return comCasas(0, formato === "nota" ? 1 : 0).format(valor);
 }
+
+/** Versão curta, para dentro das bolhas: "527 mil", "5,85 mi". */
+export const formatarCurto = (valor: number, formato: Formato) =>
+  `${formato === "moeda" ? "R$\u00a0" : ""}${new Intl.NumberFormat("pt-BR", { notation: "compact", maximumSignificantDigits: 3 }).format(valor)}`;
 
 type Numero = Pick<Indicador, "valor" | "formato"> & { prefixo?: string };
 
