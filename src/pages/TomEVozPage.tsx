@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { TomEVoz } from "@/components/widgets/TomEVoz";
 import { GlobalNav } from "@/components/GlobalNav";
 import { useBrand } from "@/contexts/BrandContext";
-import { BookOpen, Menu, Lock, Eye, EyeOff } from "lucide-react";
+import { Menu, Lock, Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { olhoBranco } from "@/assets/olhos";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -208,15 +208,8 @@ export default function TomEVozPage() {
               </SheetTrigger>
               <SheetContent side="left" className="w-72 p-0 overflow-y-auto">
                 <div className="p-4 border-b">
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-foreground/10">
-                      <BookOpen className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold font-anek">Manual de Tom e Voz</p>
-                      <p className="text-xs text-muted-foreground">Guia de comunicação AUVP</p>
-                    </div>
-                  </div>
+                  <p className="text-sm font-bold font-anek">Manual de Tom e Voz</p>
+                  <p className="text-xs text-muted-foreground">Guia de comunicação AUVP</p>
                 </div>
                 <nav className="px-2 py-4">
                   <SidebarNav activeSection={activeSection} scrollToSection={scrollToSection} />
@@ -234,7 +227,6 @@ export default function TomEVozPage() {
       </header>
 
       <PageHero
-        icon={BookOpen}
         title="Manual de Tom e Voz"
         description="Este é o guia oficial de comunicação da AUVP. Aqui você encontra as diretrizes de voz, tom e linguagem para todas as áreas e produtos da empresa."
       />

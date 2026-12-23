@@ -26,7 +26,7 @@ src/components/GlobalNav.tsx → Navegação global responsiva
 src/components/TeamPhoto.tsx → Âncora única das fotos de colaborador
 src/components/ProdutosFisicos.tsx → Card e filtro de categorias dos produtos físicos
 src/components/widgets/RoadmapTimeline.tsx → Trilha em onda do Hub (dados em src/data/roadmapMarcos.ts)
-src/components/PageHero.tsx → Hero padrão de todas as páginas (ícone, título, descrição, ações)
+src/components/PageHero.tsx → Hero padrão de todas as páginas (título, descrição, ações)
 src/components/VoltarParaCentral.tsx → Atalho de volta ao Hub das sub-páginas
 src/contexts/       → ThemeContext, BrandContext, ViewContext, CarecaContext
 src/assets/team/    → Fotos dos colaboradores (importadas via Vite ?url)
@@ -82,6 +82,8 @@ Sem isso, o path quebra no GitHub Pages (base `/central/`).
 **Tema dark/light** — `ThemeContext` aplica a classe `dark` no `<html>` e persiste em `localStorage` como `auvp-theme`. O `index.html` lê isso antes do React montar para evitar flash.
 
 **Hero das páginas** — toda página de conteúdo abre com `<PageHero>` passado pela prop `hero` do `PageShell`. É o que mantém Nosso Time, Design System, Tom e Voz, Nossas Soluções, Novidades e Produtos Físicos com a mesma cara. Sub-páginas do Hub (que não aparecem na navegação global) passam `actions={<VoltarParaCentral />}`.
+
+**Títulos sem ícone** — título de página, de seção e de card de conteúdo não leva ícone dentro de caixinha ao lado: a hierarquia vem da tipografia. Ícone fica em atalho, menu, filtro e botão.
 
 **Marca** — `BrandContext` alterna entre `capital` e `escola`. A classe é aplicada no `<html>`. Componentes na pasta `widgets/` podem ter variantes por marca.
 

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ExternalLink, CheckCircle2, Loader, Sparkles, CalendarClock } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Tag, tagToneClasses } from "@/components/widgets/Tag";
+import { Tag } from "@/components/widgets/Tag";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import {
   marcosOrdenados,
@@ -115,7 +115,6 @@ function xDeHoje(g: Geo, hoje: string, largura: number): number {
 
 function MarcoCard({ marco, ativo }: { marco: Marco; ativo: boolean }) {
   const cfg = statusConfig[marco.status];
-  const Icon = marco.icon;
   return (
     <div
       className={cn(
@@ -126,22 +125,9 @@ function MarcoCard({ marco, ativo }: { marco: Marco; ativo: boolean }) {
           : "sm:group-hover:border-primary/30 sm:group-hover:shadow-lg sm:group-hover:-translate-y-0.5"
       )}
     >
-      {/* items-center faz ícone e título se centralizarem um no outro,
-          seja o título de uma ou de duas linhas. */}
-      <div className="shrink-0 flex items-center gap-2.5">
-        <span
-          className={cn(
-            "shrink-0 flex items-center justify-center h-8 w-8 rounded-lg",
-            tagToneClasses[marco.tone]
-          )}
-          aria-hidden="true"
-        >
-          <Icon className="h-4 w-4" />
-        </span>
-        <p className="min-w-0 font-bold font-anek text-foreground text-[13px] sm:text-sm leading-tight line-clamp-2">
-          {marco.titulo}
-        </p>
-      </div>
+      <p className="shrink-0 font-bold font-anek text-foreground text-[13px] sm:text-sm leading-tight line-clamp-2">
+        {marco.titulo}
+      </p>
       <p className="shrink-0 text-[11px] text-muted-foreground font-roboto leading-snug line-clamp-4">
         {marco.descricao}
       </p>
@@ -583,12 +569,6 @@ export function RoadmapTimeline() {
       <div className="border-t px-4 sm:px-6 py-5">
         <div key={marcoAtivo.id} className="animate-in fade-in slide-in-from-bottom-1 duration-300">
           <div className="flex items-start gap-3 flex-wrap">
-            <span
-              className={cn("shrink-0 flex items-center justify-center h-10 w-10 rounded-xl", tagToneClasses[marcoAtivo.tone])}
-              aria-hidden="true"
-            >
-              <marcoAtivo.icon className="h-5 w-5" />
-            </span>
             <div className="flex-1 min-w-[200px]">
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="font-bold font-anek text-foreground text-base sm:text-lg leading-tight">

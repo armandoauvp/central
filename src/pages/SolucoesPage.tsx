@@ -4,7 +4,7 @@ import {
   AlertCircle, ChevronDown, Clock, ExternalLink, FileDown, FileText, Globe, Layers,
   ListChecks, Tag as TagIcon, Target, HelpCircle, Wrench, BadgeCheck, Gift,
   GraduationCap, RefreshCw, BarChart3, Globe2, Tractor, Landmark, Table2,
-  Shirt, UserPlus, Laptop, CreditCard, Video as VideoIcon, Handshake,
+  Shirt, UserPlus, Laptop, CreditCard, Handshake,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { baixarResumoSolucoesMarkdown } from "@/lib/solucoesMarkdown";
@@ -158,7 +158,6 @@ function InfoCardGrid({ cards, cols }: { cards: InfoCard[]; cols: 3 | 4 }) {
   return (
     <div className={cn("grid gap-4 sm:grid-cols-2", cols === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
       {cards.map((card, i) => {
-        const Icon = card.icon;
         return (
           <div
             key={i}
@@ -173,11 +172,6 @@ function InfoCardGrid({ cards, cols }: { cards: InfoCard[]; cols: 3 | 4 }) {
               />
             )}
             <div className="p-5 flex flex-col gap-2 flex-1">
-              {Icon && (
-                <span className={cn("flex h-11 w-11 items-center justify-center rounded-lg", accentChip)}>
-                  <Icon className="h-5 w-5" />
-                </span>
-              )}
               <p className="font-bold font-anek text-foreground">{card.titulo}</p>
               <p className="text-sm text-muted-foreground font-roboto leading-relaxed">{card.desc}</p>
             </div>
@@ -219,7 +213,6 @@ function ModuloList({ modulos, idPrefix, expandAll }: { modulos: Modulo[]; idPre
   return (
     <Accordion type="multiple" value={expandAll ? allValues : open} onValueChange={setOpen} className="space-y-3">
       {modulos.map((mod, i) => {
-        const Icon = mod.icon;
         return (
           <AccordionItem
             key={i}
@@ -235,10 +228,6 @@ function ModuloList({ modulos, idPrefix, expandAll }: { modulos: Modulo[]; idPre
                     loading="lazy"
                     className="w-full md:w-52 aspect-video object-cover rounded-lg border shrink-0"
                   />
-                ) : Icon ? (
-                  <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-muted text-foreground shrink-0 border">
-                    <Icon className="h-7 w-7" />
-                  </span>
                 ) : null}
                 <div className="min-w-0">
                   <p className="font-bold font-anek text-base md:text-lg text-foreground leading-snug">{mod.titulo}</p>
@@ -668,7 +657,6 @@ export default function SolucoesPage() {
         <>
           <SolucoesMobileNav activeSection={activeSection} goTo={goTo} />
           <PageHero
-            icon={Layers}
             title="Soluções digitais da AUVP"
             description="Um compilado dos produtos digitais da AUVP em um só lugar: para quem é, o que entrega, cronogramas de conteúdo, ferramentas, planos e condições, o material de consulta oficial do time."
             className={cn(printing && printing !== "all" && "print:hidden")}
@@ -1078,15 +1066,9 @@ export default function SolucoesPage() {
               {/* Ultrablue e World Legend: descritos em texto corrido */}
               <div className="grid md:grid-cols-2 gap-4">
                 {cartoesAuvp.filter((c) => !c.modulos).map((cartao) => {
-                  const Icon = cartao.icon;
                   return (
                     <div key={cartao.nome} className="rounded-xl border bg-card p-6 space-y-3">
-                      <div className="flex items-center gap-3">
-                        <span className={cn("flex h-11 w-11 items-center justify-center rounded-lg shrink-0", accentChip)}>
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <p className="font-bold font-anek text-foreground">{cartao.nome}</p>
-                      </div>
+                      <p className="font-bold font-anek text-foreground">{cartao.nome}</p>
                       <p className="text-sm text-muted-foreground font-roboto leading-relaxed">{cartao.publico}</p>
                       {cartao.descricao?.map((par, i) => (
                         <p key={i} className="text-sm text-muted-foreground font-roboto leading-relaxed">{par}</p>
@@ -1097,9 +1079,6 @@ export default function SolucoesPage() {
               </div>
 
               <div className="rounded-xl border bg-card p-6 flex flex-col items-center text-center gap-4 print:hidden">
-                <span className={cn("flex h-11 w-11 items-center justify-center rounded-lg", accentChip)}>
-                  <VideoIcon className="h-5 w-5" />
-                </span>
                 <p className="font-bold font-anek text-foreground">Demonstração no App BTG</p>
                 <DemoVideo src={contaVideos.appBtg} className="max-w-[240px]" />
               </div>
@@ -1225,12 +1204,8 @@ function AgroSubprodutos({ expandAll }: { expandAll: boolean }) {
             <h4 className="font-bold font-anek text-foreground mb-3">Aulas e Treinamentos</h4>
             <div className="space-y-3">
               {agroPlataforma.treinamentos.map((t, i) => {
-                const Icon = t.icon;
                 return (
                   <div key={i} className="flex items-start gap-4 rounded-xl border bg-card p-5">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-lg border bg-background text-foreground shrink-0">
-                      <Icon className="h-5 w-5" />
-                    </span>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="font-bold font-anek text-foreground">{t.titulo}</p>
@@ -1330,18 +1305,12 @@ function EcossistemaDobra() {
 /** Um cartão com estrutura completa: fidelidade + módulos em accordion. */
 function CartaoDetalhado({ cartao, expandAll }: { cartao: CartaoAUVP; expandAll: boolean }) {
   const [open, setOpen] = useState<string[]>([]);
-  const Icon = cartao.icon;
   const modulos = cartao.modulos ?? [];
   const allValues = modulos.map((m) => `${cartao.nome}-${m.titulo}`);
 
   return (
     <div className="rounded-2xl border bg-card p-6 space-y-5 h-full">
-      <div className="flex items-center gap-3">
-        <span className={cn("flex h-11 w-11 items-center justify-center rounded-lg shrink-0", accentChip)}>
-          <Icon className="h-5 w-5" />
-        </span>
-        <p className="text-lg font-bold font-anek text-foreground">{cartao.nome}</p>
-      </div>
+      <p className="text-lg font-bold font-anek text-foreground">{cartao.nome}</p>
 
       <p className="text-sm text-muted-foreground font-roboto leading-relaxed">{cartao.publico}</p>
 

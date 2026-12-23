@@ -18,11 +18,8 @@ export function NovidadeCard({ item }: { item: NovidadeItem }) {
   const temResultados = Boolean(item.resultados && item.resultados.length > 0);
 
   return (
-    <div className="group/nc flex gap-3.5 rounded-xl border bg-card p-4 transition-[border-color,box-shadow] duration-300 ease-apple sm:hover:border-primary/30 sm:hover:shadow-md">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-base leading-none">
-        {item.emoji}
-      </span>
-      <div className="flex-1 min-w-0 space-y-3">
+    <div className="group/nc rounded-xl border bg-card p-4 transition-[border-color,box-shadow] duration-300 ease-apple sm:hover:border-primary/30 sm:hover:shadow-md">
+      <div className="space-y-3">
         <div>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold font-anek text-foreground text-sm mb-1 leading-snug">
             <span>{item.titulo}</span>

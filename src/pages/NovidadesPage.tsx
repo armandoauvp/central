@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUp, CalendarDays, Newspaper, Rocket, Sparkles } from "lucide-react";
+import { ArrowUp, Rocket, Sparkles } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { PageHero } from "@/components/PageHero";
 import { VoltarParaCentral } from "@/components/VoltarParaCentral";
@@ -78,16 +78,11 @@ function useScrollSpy(ids: string[]) {
   return active;
 }
 
-function Stat({ icon: Icon, valor, rotulo }: { icon: React.ElementType; valor: React.ReactNode; rotulo: string }) {
+function Stat({ valor, rotulo }: { valor: React.ReactNode; rotulo: string }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
-        <Icon className="h-4 w-4" />
-      </div>
-      <div>
-        <p className="text-xl font-extrabold font-anek text-foreground leading-none">{valor}</p>
-        <p className="text-[11px] text-muted-foreground font-roboto mt-0.5">{rotulo}</p>
-      </div>
+    <div>
+      <p className="text-xl font-extrabold font-anek text-foreground leading-none">{valor}</p>
+      <p className="text-[11px] text-muted-foreground font-roboto mt-0.5">{rotulo}</p>
     </div>
   );
 }
@@ -103,7 +98,6 @@ export default function NovidadesPage() {
       hero={
         <PageHero
           id="topo"
-          icon={Newspaper}
           title="Mural de Novidades"
           description="Tudo o que a Equipe AUVP entregou, mês a mês — atualizações, lançamentos e os spoilers do que vem por aí."
           actions={<VoltarParaCentral />}
@@ -112,9 +106,9 @@ export default function NovidadesPage() {
     >
 
       <div className="flex flex-wrap gap-x-10 gap-y-4">
-        <Stat icon={CalendarDays} valor={novidadesMensais.length} rotulo="meses de entregas" />
-        <Stat icon={Sparkles} valor={totalAtualizacoes} rotulo="atualizações publicadas" />
-        <Stat icon={Rocket} valor={spoilersNoRadar} rotulo="spoilers no radar" />
+        <Stat valor={novidadesMensais.length} rotulo="meses de entregas" />
+        <Stat valor={totalAtualizacoes} rotulo="atualizações publicadas" />
+        <Stat valor={spoilersNoRadar} rotulo="spoilers no radar" />
       </div>
 
       {/* Navegação por mês — sticky logo abaixo do header global */}

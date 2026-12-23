@@ -1021,7 +1021,6 @@ export default function TimePage() {
       mainClassName="py-16 space-y-24"
       hero={
         <PageHero
-          icon={Users}
           title="Nossa tripulação"
           description={
             <>

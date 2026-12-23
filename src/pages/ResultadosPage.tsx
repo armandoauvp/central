@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { ArrowUpRight, ChartNoAxesCombined, LogOut } from "lucide-react";
+import { ArrowUpRight, LogOut } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { PageHero } from "@/components/PageHero";
 import { VoltarParaCentral } from "@/components/VoltarParaCentral";
@@ -88,7 +88,6 @@ export default function ResultadosPage() {
       rootProps={{ "data-clarity-mask": "true" } as React.HTMLAttributes<HTMLDivElement>}
       hero={
         <PageHero
-          icon={ChartNoAxesCombined}
           title="Resultados"
           description="Resultados mensais e anuais por produto e dashboards da Escola. Acesso restrito a quem tem a senha."
           actions={

@@ -586,12 +586,7 @@ export function EstruturaIsometrica({
               className="absolute z-30 w-[248px] pointer-events-none rounded-2xl border border-primary/40 bg-card p-4 shadow-2xl animate-in fade-in zoom-in-95 duration-200"
               style={popStyle}
             >
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
-                  <openItem.icon className="h-4 w-4" />
-                </span>
-                <h3 className="font-bold font-anek text-foreground text-sm leading-tight">{openItem.area}</h3>
-              </div>
+              <h3 className="font-bold font-anek text-foreground text-sm leading-tight">{openItem.area}</h3>
               <p className="text-[11px] text-muted-foreground font-roboto leading-snug mt-2.5">{openItem.desc}</p>
             </div>
           )}
@@ -607,15 +602,9 @@ export function EstruturaIsometrica({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {items.map((item, i) => {
-            const Icon = item.icon;
             return (
               <div key={i} className="rounded-2xl border bg-card p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-300 ease-apple hover:shadow-md hover:-translate-y-0.5 hover:border-primary/20">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <h3 className="font-bold font-anek text-foreground text-sm">{item.area}</h3>
-                </div>
+                <h3 className="mb-3 font-bold font-anek text-foreground text-sm">{item.area}</h3>
                 <p className="text-xs text-muted-foreground font-roboto leading-relaxed">{item.desc}</p>
               </div>
             );

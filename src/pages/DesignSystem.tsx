@@ -115,7 +115,7 @@ import { useBrand } from "@/contexts/BrandContext";
 import { olhoBranco, olhoPreto } from "@/assets/olhos";
 
 import {
-  Palette, Type, Square, MousePointer,
+  Type, Square, MousePointer,
   AlertCircle, Info, ArrowRight, GraduationCap, DollarSign, Map, Bot,
   Download, Shapes, BookOpen, Video, ListOrdered, BarChart3, PenLine, Star, MessageCircle,
   Layout, Calculator, Clock, HelpCircle, Award, MessageSquare, Package, Menu, PieChart as PieChartIcon,
@@ -402,15 +402,8 @@ export default function DesignSystemPage() {
               </SheetTrigger>
               <SheetContent side="left" className="w-72 p-0 overflow-y-auto">
                 <div className="p-4 border-b">
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-foreground/10">
-                      <Palette className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold font-anek">Design System</p>
-                      <p className="text-xs text-muted-foreground">AUVP</p>
-                    </div>
-                  </div>
+                  <p className="text-sm font-bold font-anek">Design System</p>
+                  <p className="text-xs text-muted-foreground">AUVP</p>
                 </div>
 
                 <div className="px-3 pt-3">
