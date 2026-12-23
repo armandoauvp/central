@@ -7,6 +7,9 @@ import { TabelaPrecos } from "@/components/widgets/TabelaPrecos";
 import { JornadaHeroi } from "@/components/widgets/JornadaHeroi";
 import { AIFood } from "@/components/widgets/AIFood";
 import { MarcaLogos } from "@/components/widgets/MarcaLogos";
+import { IconesApp } from "@/components/widgets/IconesApp";
+import { CODIGO_ICONES_APP } from "@/data/iconesApp";
+import { LogoLogin, CODIGO_LOGO_LOGIN } from "@/components/widgets/LogoLogin";
 import { GlobalNav } from "@/components/GlobalNav";
 import { AvisoEtfs } from "@/components/AvisoEtfs";
 import { MenusSuperiores } from "@/components/widgets/MenusSuperiores";
@@ -768,6 +771,20 @@ export default function DesignSystemPage() {
             <h2 className="text-2xl font-bold mb-2">Ícones</h2>
             <p className="text-muted-foreground mb-6">Biblioteca de ícones Phosphor Icons utilizada em todo o ecossistema AUVP.</p>
             <SectionThemeToggle bare title="Ícones Phosphor" description="Biblioteca Phosphor Icons utilizada em todo o ecossistema AUVP. Inclui variantes regular, bold e fill." code={iconesSrc} selfDocumented><Icones /></SectionThemeToggle>
+          </section>
+
+          <Separator />
+          <section id="icones-app">
+            <h2 className="text-2xl font-bold mb-2">Ícones de App</h2>
+            <p className="text-muted-foreground mb-6">Ícones dos apps nativos (Banking e Investimentos), dos atalhos de tela inicial (iOS e Android) e favicons dos produtos AUVP. O olho oficial no centro e a cor de fundo identificando cada produto.</p>
+            <SectionThemeToggle bare title="Ícones de App" description="Padrão de ícone de app dos produtos AUVP: olho oficial centralizado a 69,5% da largura sobre fundo sólido na cor do produto, com zona segura de 80% para as máscaras de iOS e Android." code={CODIGO_ICONES_APP} htmlCode={CODIGO_ICONES_APP} selfDocumented><IconesApp /></SectionThemeToggle>
+          </section>
+
+          <Separator />
+          <section id="logo-login">
+            <h2 className="text-2xl font-bold mb-2">Logo no login</h2>
+            <p className="text-muted-foreground mb-6">Como a logo AUVP aparece na tela de entrada dos apps e no login desktop: só a nossa marca, num tamanho fixo por plataforma.</p>
+            <SectionThemeToggle bare title="Logo no login" description="Logo AUVP horizontal na tela de login: 163 pt em branco no app e 200 px em preto no desktop, sem a logo do BTG ao lado." code={CODIGO_LOGO_LOGIN} htmlCode={CODIGO_LOGO_LOGIN} selfDocumented><LogoLogin /></SectionThemeToggle>
           </section>
 
           <Separator />
@@ -1593,12 +1610,12 @@ const { toast } = useToast();
                 description="Para valores numéricos em faixa contínua. Thumb na cor primária da marca ativa."
                 code={`<div className="grid w-full max-w-sm gap-3">
   <Label>Valor do aporte</Label>
-  <Slider defaultValue={[5000]} max={10000} step={100} />
+  <Slider defaultValue={[5000]} max={10000} step={100} className="[&>span:first-child]:bg-muted" />
 </div>`}
               >
                 <div className="grid w-full max-w-sm gap-3">
                   <Label>Valor do aporte</Label>
-                  <Slider defaultValue={[5000]} max={10000} step={100} />
+                  <Slider defaultValue={[5000]} max={10000} step={100} className="[&>span:first-child]:bg-muted" />
                 </div>
               </ComponentShowcase>
             </div>

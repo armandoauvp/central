@@ -141,7 +141,7 @@ export function PlataformaComunidade() {
                   <div className="w-7 h-7 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white text-xs font-bold">A</div>
                   <span className="text-sm font-bold text-foreground font-anek">Ana L.</span>
                   <span className="text-[10px] text-muted-foreground font-roboto">há 5 horas</span>
-                  <span className="text-[9px] font-bold text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded uppercase tracking-wider">Sem resposta</span>
+                  <span className="text-[9px] font-bold text-warning-foreground dark:text-warning bg-warning/15 px-1.5 py-0.5 rounded uppercase tracking-wider">Sem resposta</span>
                 </div>
                 <p className="text-sm text-foreground/80 font-roboto leading-relaxed mb-3">
                   No minuto 18:30 o Raul menciona "marcação a mercado". Alguém pode explicar de forma simples o que isso significa na prática para quem tem Tesouro IPCA+?

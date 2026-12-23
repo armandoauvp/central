@@ -15,7 +15,7 @@ const courses = [
     desc: "Aprenda a montar sua base de segurança com liquidez diária.",
     progress: 100,
     status: "Concluído",
-    statusClass: "bg-emerald-100 border border-emerald-200 text-emerald-700",
+    statusClass: "bg-success/10 border border-success/20 text-success",
   },
   {
     title: "Fundos Imobiliários",
@@ -60,11 +60,11 @@ export function PlataformaCursos() {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-roboto font-bold">
                   <span className="text-muted-foreground">Progresso</span>
-                  <span className={course.progress === 100 ? "text-emerald-600" : "text-accent"}>
+                  <span className={course.progress === 100 ? "text-success" : "text-accent"}>
                     {course.progress}%
                   </span>
                 </div>
-                <Progress value={course.progress} className="h-1.5" />
+                <Progress value={course.progress} className="h-1.5 bg-muted" />
               </div>
             </div>
           </div>

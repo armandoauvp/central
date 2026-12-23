@@ -266,7 +266,7 @@ export function PlataformaDashboard() {
                 <p className="text-xs text-muted-foreground font-roboto">
                   {item.module} • {item.remaining}
                 </p>
-                <Progress value={item.pct} className="h-1 mt-2" />
+                <Progress value={item.pct} className="h-1 mt-2 bg-muted" />
               </div>
               <Badge
                 variant={item.pct > 50 ? "default" : "secondary"}

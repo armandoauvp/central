@@ -22,7 +22,7 @@ export function PlataformaPlaylist() {
 
         {/* Completed item */}
         <div className="p-3 rounded-lg flex gap-3 cursor-pointer hover:bg-muted transition-colors border border-transparent">
-          <CheckCircle className="h-6 w-6 text-emerald-500 shrink-0 mt-0.5 opacity-80" />
+          <CheckCircle className="h-6 w-6 text-success shrink-0 mt-0.5 opacity-80" />
           <div>
             <p className="text-muted-foreground text-sm font-bold font-anek leading-tight mb-1">02. Entendendo a inflação</p>
             <span className="text-muted-foreground text-xs font-roboto">22:10 • Concluído</span>

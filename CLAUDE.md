@@ -126,6 +126,10 @@ Os modelos são navegáveis de verdade — clicar troca a "página" mostrada na 
 
 O AI-Food de Tom e Voz é outro, em `src/components/widgets/tom-e-voz/`.
 
+**Ícones de app** — os ícones dos apps nativos (Banking e Investimentos, publicados pelo BTG), os atalhos de tela inicial e os favicons dos produtos (`/design-system#icones-app`) seguem um padrão só: o olho oficial centralizado a 69,5% da largura (o tamanho do ícone do Banking, adotado para a família inteira) sobre um fundo sólido na cor do produto. Quem diferencia o produto é o fundo, que não se repete entre produtos; o olho continua só em branco, preto ou amarelo, e nos apps nativos é sempre branco. As cores ficam em `src/data/iconesApp.ts` (o campo `tipo` separa `app-nativo` de `site`; só os sites aparecem na tabela de implantação) e os arquivos (SVG, PNG 1024/512/192/180, ICO) são gerados no navegador por `src/lib/iconeApp.ts` a partir de `src/assets/olho-branco.svg` — não há PNG versionado. Produto novo: acrescente a linha em `ICONES_APP` com a cor definida pelo Design.
+
+**Logo no login** — `/design-system#logo-login` (`src/components/widgets/LogoLogin.tsx`) registra a logo da tela de entrada: só a logo AUVP horizontal, sem a do BTG ao lado; 163 pt em branco no app (`auvp-horizontal-branco`, PNG 163/326/489) e 200 px em preto no desktop (`auvp-horizontal-preto`, PNG 200/400/600). As logos vêm do mesmo repositório externo de `MarcaLogos`.
+
 **Catálogo visual do Design System** — `catalogo-design-system/` guarda cada componente do Design System exportado sozinho, sem a interface do próprio DS em volta, nos temas claro e escuro, em SVG (vetor) e PNG 3×. O caminho reproduz a navegação de `/design-system` (`<tema>/<formato>/<categoria>/<seção>/<componente>`), e `catalogo.json` é o índice legível por máquina.
 
 Quem gera é `scripts/exportar-catalogo-design-system.mjs`: ele abre `/design-system` num Chromium headless e captura tudo que carrega o atributo `data-ds-showcase` — ou seja, todo `<ComponentShowcase>` e todo `<SectionThemeToggle>`. **Componente novo entra no catálogo sozinho**, sem tocar no script; só é preciso regerar:

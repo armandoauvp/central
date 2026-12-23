@@ -44,6 +44,31 @@ export const aiFoodFichas: Record<string, Ficha> = {
     estados: ["Repouso", "Ativo (preenchido)", "Desabilitado"],
     evitar: ["Emoji no lugar de ícone", "Ícone sozinho em ação que não seja óbvia", "Misturar espessuras"],
   },
+  "icones-app": {
+    usar: "Favicon, atalho na tela inicial do celular e ícone de app na loja.",
+    comportamento: [
+      "O olho oficial fica centralizado, com 69,5% da largura, igual em todos os produtos.",
+      "Fundo sólido, quadrado e opaco. A máscara arredondada é do sistema.",
+      "Quem diferencia o produto é a cor de fundo, definida pelo time de Design.",
+      "Todos os tamanhos saem do master de 1024px: 512, 192, 180 e o favicon.",
+      "O nome embaixo do ícone é a função do produto, não \"AUVP\".",
+    ],
+    estados: ["Máscara do iOS", "Máscara circular do Android", "Favicon na aba do navegador"],
+    celular: "O desenho precisa caber no círculo de 80% do lado, que é o que sobra visível no Android.",
+    evitar: ["Colorir o olho com a cor do produto", "Repetir o fundo de outro produto", "Texto ou logo completa no ícone", "Cantos arredondados ou transparência no arquivo", "Ampliar o favicon pequeno"],
+  },
+  "logo-login": {
+    usar: "Tela de entrada do app e do site.",
+    comportamento: [
+      "Só a logo horizontal da AUVP, sem logo de parceiro ao lado.",
+      "163pt de largura no app e 200px no desktop, sempre maior que o título logo abaixo.",
+      "No app, fica no topo à esquerda. No desktop, centralizada sobre o formulário.",
+      "Branca sobre fundo escuro e preta sobre fundo claro.",
+    ],
+    estados: ["App, sobre fundo escuro", "Desktop, sobre fundo claro"],
+    celular: "Mantenha os 163pt e a área livre em volta da logo.",
+    evitar: ["Duas logos no topo", "Logo menor que o título", "Mudar tamanho ou posição entre os apps"],
+  },
   elevation: {
     usar: "Mostrar o que está por cima do quê.",
     comportamento: [

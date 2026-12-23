@@ -502,6 +502,14 @@
   color: hsl(var(--primary-emphasis));
 }
 
+/* Mesmo problema com text-accent: na Escola clara o accent (42 83% 62%) é
+   o mesmo dourado e reprovava como texto — itens ativos de AutoComplete,
+   Cascader e TreeSelect, rótulos da plataforma etc. Usa a versão emphasis. */
+.escola .text-accent:not(.dark *),
+.light.escola .text-accent {
+  color: hsl(var(--primary-emphasis));
+}
+
 /* === Acessibilidade — menos movimento ===
    Neutraliza animações e transições de CSS quando o sistema do usuário
    pede menos movimento. Animações dirigidas por JS usam o hook

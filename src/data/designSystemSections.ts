@@ -13,7 +13,7 @@ import {
   Tag as TagIcon, CircleUser,
   TrendingUp, SquareStack, Network, Gauge, MoreHorizontal, Book,
   MousePointerClick, StarHalf, TextCursorInput, LayoutList, Layers2,
-  PanelTop, PanelLeft,
+  PanelTop, PanelLeft, Smartphone, LogIn,
 } from "lucide-react";
 
 export type SectionDef = {
@@ -37,6 +37,8 @@ export const sections: SectionDefWithKeywords[] = [
   { id: "typography", label: "Tipografia", icon: Type, category: "fundamentos", keywords: "fonte fontes texto sora roboto anek" },
   { id: "colors", label: "Cores", icon: Palette, category: "fundamentos", keywords: "paleta cor token hsl" },
   { id: "icons", label: "Ícones", icon: Shapes, category: "fundamentos", keywords: "iconografia phosphor svg" },
+  { id: "icones-app", label: "Ícones de App", icon: Smartphone, category: "fundamentos", keywords: "favicon apple-touch-icon tela inicial atalho pwa manifest celular app nativo banking investimentos btg" },
+  { id: "logo-login", label: "Logo no Login", icon: LogIn, category: "fundamentos", keywords: "login entrar tela de entrada app banking desktop logo btg tamanho" },
   { id: "elevation", label: "Sombras & Elevação", icon: Layers2, category: "fundamentos", keywords: "sombra shadow elevação profundidade hover" },
   { id: "motion", label: "Motion & Animações", icon: Zap, category: "fundamentos", keywords: "animação transição duração easing movimento reduced-motion" },
 

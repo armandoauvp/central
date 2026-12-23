@@ -328,7 +328,7 @@ export function WidgetsFlutuantes() {
           <div className="bg-card border border-border rounded-xl overflow-hidden">
             <div className="px-5 py-3 border-b border-border flex items-center justify-between">
               <h4 className="font-bold font-anek">Correto</h4>
-              <span className="text-[10px] font-roboto font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded">
+              <span className="text-[10px] font-roboto font-bold uppercase tracking-wider bg-success/10 text-success px-2 py-0.5 rounded">
                 Use
               </span>
             </div>
