@@ -25,6 +25,7 @@ const NOMES_DE_ROTA: Record<string, string> = {
   "/tom-e-voz": "Tom e Voz",
   "/solucoes": "Nossas Soluções",
   "/produtos-fisicos": "Produtos Físicos",
+  "/resultados": "Resultados",
 };
 
 export function ClarityTracker() {

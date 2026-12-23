@@ -13,6 +13,7 @@ import DesignSystem from "./pages/DesignSystem";
 import TomEVozPage from "./pages/TomEVozPage";
 import SolucoesPage from "./pages/SolucoesPage";
 import ProdutosFisicosPage from "./pages/ProdutosFisicosPage";
+import ResultadosPage from "./pages/ResultadosPage";
 import NotFound from "./pages/NotFound";
 
 /** A Central inteira. O build só do Design System usa src/AppDesignSystem.tsx. */
@@ -33,6 +34,7 @@ const App = () => (
         <Route path="/tom-e-voz" element={<TomEVozPage />} />
         <Route path="/solucoes" element={<SolucoesPage />} />
         <Route path="/produtos-fisicos" element={<ProdutosFisicosPage />} />
+        <Route path="/resultados" element={<ResultadosPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
