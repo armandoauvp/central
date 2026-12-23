@@ -40,6 +40,9 @@ src/assets/olhos.ts → Logos SVG
 src/lib/utils.ts    → cn() e publicUrl()
 public/             → Assets estáticos (SVGs dos logos, 404.html)
 catalogo-design-system/ → Catálogo visual: todo componente do DS em SVG e PNG, claro e escuro
+src/lib/ai-food/    → Gerador, regras por marca e conferidor do AI-Food
+src/data/aiFoodFichas.ts → Ficha de comportamento de cada seção do Design System
+scripts/ai-food/    → Lê os componentes do código e publica os prompts (plugin do Vite)
 scripts/exportar-catalogo-design-system.mjs → Gera esse catálogo a partir de /design-system
 PRODUTOS FÍSICOS TRATADOS/ → Mockups tratados dos produtos físicos (fonte do catálogo)
 docs/fotos-originais/ → Fotos originais em alta resolução (não usadas no build)
@@ -111,6 +114,15 @@ Os modelos são navegáveis de verdade — clicar troca a "página" mostrada na 
 
 **Produto com frente e verso** — quando o produto tem os dois lados desenhados (a caneca AUPO11 é o caso), o card vira a foto em 3D: a frente fica em repouso e o verso aparece no hover. Não há campo novo em `src/data/produtosFisicos.ts` para isso: basta registrar o segundo WebP na chave `<slug>-verso` em `src/assets/produtosFisicos.ts` (mesmo 900×1200 da frente) que `produtosFisicos` resolve o `imgVerso` e o card liga a virada sozinho. Fora do mouse a virada continua acessível: um botão cobre a foto e vira no clique (toque) e no foco (teclado), com o selo "Frente"/"Verso" no canto indicando o lado visível.
 
+**AI-Food (Design System)** — ensina o Design System para outras IAs, **uma marca por prompt**. Um prompt nunca cita a outra marca, nem para proibir: foi essa mistura que fazia a IA juntar as duas paletas. `src/test/ai-food.test.ts` barra nome, cor ou token da marca errada. As peças:
+
+- `scripts/ai-food/extrair-catalogo.ts` lê o código React e HTML de cada `<ComponentShowcase>` e `<SectionThemeToggle>` direto de `/design-system`. Componente novo entra sozinho.
+- `src/lib/ai-food/` é puro (roda no navegador e no build, com imports relativos): `tokens.ts` lê `docs/figma/design-tokens.json`, `regras.ts` tem o texto de cada marca, `adaptar-codigo.ts` troca cor fixa por token, `gerador.ts` monta os prompts e `conferidor.ts` analisa código colado.
+- `src/data/aiFoodFichas.ts` guarda quando usar, comportamento, teclado, estados e o que evitar, por id de seção. **Seção nova precisa de ficha**, senão o teste falha. Escreva sem nome de marca nem de cor.
+- `scripts/ai-food/vite-plugin.ts` publica `ai-food/capital.md`, `ai-food/escola.md`, `ai-food/<marca>/<seção>.md` e `llms.txt` a cada build, e entrega o catálogo à página pelo módulo `virtual:ai-food/catalogo`, baixado só quando alguém abre um AI-Food.
+
+O AI-Food de Tom e Voz é outro, em `src/components/widgets/tom-e-voz/`.
+
 **Catálogo visual do Design System** — `catalogo-design-system/` guarda cada componente do Design System exportado sozinho, sem a interface do próprio DS em volta, nos temas claro e escuro, em SVG (vetor) e PNG 3×. O caminho reproduz a navegação de `/design-system` (`<tema>/<formato>/<categoria>/<seção>/<componente>`), e `catalogo.json` é o índice legível por máquina.
 
 Quem gera é `scripts/exportar-catalogo-design-system.mjs`: ele abre `/design-system` num Chromium headless e captura tudo que carrega o atributo `data-ds-showcase` — ou seja, todo `<ComponentShowcase>` e todo `<SectionThemeToggle>`. **Componente novo entra no catálogo sozinho**, sem tocar no script; só é preciso regerar:
@@ -135,6 +147,7 @@ Os atributos `data-ds-showcase` (nome do componente) e `data-ds-preview` (a áre
 
 1. Criar componente em `src/components/widgets/NomeWidget.tsx`
 2. Importar e adicionar em `src/pages/DesignSystem.tsx` dentro de um `<ComponentShowcase>`
+3. Se a seção for nova, escrever a ficha dela em `src/data/aiFoodFichas.ts`
 
 ## Pull Requests
 

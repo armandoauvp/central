@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import fs from "fs";
 import path from "path";
+import { aiFood } from "./scripts/ai-food/vite-plugin";
 
 /**
  * Build só do Design System (VITE_APP=design-system ou --mode design-system):
@@ -77,7 +78,7 @@ export default defineConfig(({ mode }: { mode: string }) => {
         overlay: false,
       },
     },
-    plugins: [react(), designSystem && soDesignSystem()].filter(Boolean),
+    plugins: [react(), aiFood(), designSystem && soDesignSystem()].filter(Boolean),
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

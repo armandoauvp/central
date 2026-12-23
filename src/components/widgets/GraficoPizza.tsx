@@ -1,6 +1,7 @@
 import React from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { ArrowRight } from "lucide-react";
+import { AIFoodDoComponente } from "@/components/design-system/AIFoodDoComponente";
 import { CodeBlock } from "@/components/ui/code-block";
 
 const data = [
@@ -228,39 +229,6 @@ const HTML_CODE = `<!-- AUVP — Donut Chart (HTML/CSS/JS standalone)
   });
 </script>`;
 
-const AI_PROMPT = `[CONTEXTO AUVP — DESIGN SYSTEM]
-Você está implementando um gráfico de pizza (donut chart) seguindo o Design System da AUVP Capital. Use Recharts no React e Chart.js no HTML standalone. As cores DEVEM vir dos tokens semânticos --chart-1 até --chart-8 definidos em src/index.css — nunca cores hardcoded.
-
-[ESTILO OBRIGATÓRIO — NUNCA QUEBRE]
-1. Tipo: SEMPRE donut (não pie sólido). innerRadius/outerRadius proporcional 55/82 ou equivalente (cutout ~67% no Chart.js).
-2. Cantos: SEMPRE arredondados — cornerRadius={4} no Recharts, borderRadius:4 no Chart.js.
-3. Espaçamento entre fatias: paddingAngle={3} no Recharts, spacing:3 no Chart.js. Isso destaca o cap arredondado.
-4. Sem stroke: stroke="none" no Recharts, borderWidth:0 no Chart.js.
-5. Cores: percorrer os tokens hsl(var(--chart-N)) com N de 1 a 8, em loop. A primeira fatia é sempre a cor da marca (--chart-1).
-6. Container: card com classes "rounded-xl border border-border/40 bg-card/60 backdrop-blur-xl shadow-[0_8px_32px_-8px_hsl(var(--foreground)/0.08)]".
-7. Header do card: título em font-anek (display) 18px semibold + link "Ver tudo →" à direita em text-xs muted.
-8. Subtítulo: text-xs text-muted-foreground com descrição curta da métrica.
-9. Altura do gráfico: 180px (h-[180px]). Use ResponsiveContainer no Recharts.
-10. Tooltip: fundo hsl(var(--popover)), borda hsl(var(--border)), border-radius 8px, fonte 12px.
-11. Legenda: renderizada manualmente abaixo do gráfico (NUNCA a legenda padrão da lib). Bolinha 10px (rounded-full), nome em text-muted-foreground 11px, valor em font-medium text-foreground com tabular-nums.
-
-[REGRAS DE DADOS]
-- Estrutura mínima: { name: string, value: number }
-- Filtre fatias com value === 0 antes de renderizar.
-- Ordem das fatias = ordem natural do dado (não reordene por valor sem motivo de produto).
-- Máximo recomendado: 8 fatias. Acima disso, agrupe o resto em "Outros".
-
-[O QUE NUNCA FAZER]
-- ❌ NUNCA usar cores fora dos tokens --chart-N.
-- ❌ NUNCA usar pie sólido (sem furo no centro).
-- ❌ NUNCA usar bordas retas — sempre cornerRadius.
-- ❌ NUNCA usar a legenda padrão da biblioteca.
-- ❌ NUNCA aplicar gradientes nas fatias.
-- ❌ NUNCA omitir o paddingAngle/spacing — ele é parte da identidade visual.
-
-[ENTREGÁVEL]
-Retorne o componente pronto para uso, com dados de exemplo coerentes com o contexto solicitado, comentários apenas onde indispensável.`;
-
 export function GraficoPizza() {
   return (
     <div className="space-y-6">
@@ -309,7 +277,7 @@ export function GraficoPizza() {
           Cole este prompt em qualquer IA generativa (ChatGPT, Claude, Cursor) para que ela produza
           gráficos de pizza fiéis ao padrão AUVP, mesmo fora deste projeto.
         </p>
-        <CodeBlock collapsible language="markdown" code={AI_PROMPT} />
+        <AIFoodDoComponente titulo="Gráfico Donut (Pizza)" />
       </div>
     </div>
   );
