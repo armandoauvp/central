@@ -99,7 +99,7 @@ O mapa `MEMORIAM`, no mesmo arquivo, marca quem é homenageado: no hover a foto 
 
 **Aviso dos ETFs** — `src/components/AvisoEtfs.tsx` traz o aviso de transparência obrigatório (CVM). Está no rodapé do `PageShell` e no fim de `/tom-e-voz` e `/design-system`, que não usam essa casca. Página nova fora do `PageShell` precisa incluí-lo.
 
-**Área de resultados** — `/resultados` é protegida por senha conferida no servidor (`api/resultados/*`, só na Vercel; no GitHub Pages a página aponta para lá). O repositório é público: nunca coloque aqui a senha, números, PDFs ou textos de resultado. Rota nova que entregue dado chama `temSessao(request)` antes de tudo. Guia em `docs/area-de-resultados.md`.
+**Área de resultados** — `/resultados` é protegida por senha conferida no servidor (`api/resultados/*`, só na Vercel; no GitHub Pages a página aponta para lá). O repositório é público: nunca coloque aqui a senha, números, PDFs ou textos de resultado. Rota nova que entregue dado chama `temSessao(request)` antes de tudo. Os números vêm de um `resultados.json` no Blob privado da Vercel (formato em `api/_lib/formato.ts`) e CSAT/NPS são consultados pelo servidor; testes usam só `src/test/resultados-ficticios.ts`. Guia em `docs/area-de-resultados.md`.
 
 **Produtos físicos** — o catálogo vem de `src/data/produtosFisicos.ts` e espelha a pasta `PRODUTOS FÍSICOS TRATADOS/`: cada item tem um mockup tratado correspondente. As fotos são exportadas por `src/assets/produtosFisicos.ts` (mesma ideia do time). Para incluir um produto:
 

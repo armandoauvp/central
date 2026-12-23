@@ -29,3 +29,6 @@ public/_figma-preview/
 
 # Dumps do Figma gerados para conferência de sincronia (scripts/figma/sync.mjs diff).
 figma-dump*.txt
+
+# Resultados do time: moram no armazenamento privado da Vercel, nunca aqui.
+resultados*.json

@@ -4,6 +4,8 @@ import { PageShell } from "@/components/PageShell";
 import { PageHero } from "@/components/PageHero";
 import { VoltarParaCentral } from "@/components/VoltarParaCentral";
 import { EntradaResultados } from "@/components/resultados/EntradaResultados";
+import { PainelResultados } from "@/components/resultados/PainelResultados";
+import { Aviso, Carregando, TEXTO } from "@/components/resultados/pecas";
 import { Button } from "@/components/ui/button";
 import { consultarSessao, sair, semServidor, URL_RESULTADOS_VERCEL, type EstadoSessao } from "@/lib/resultados";
 
@@ -12,17 +14,6 @@ import { consultarSessao, sair, semServidor, URL_RESULTADOS_VERCEL, type EstadoS
  * entra a casca. Número, texto de relatório e nome de quem atuou em cada
  * produto vêm de api/resultados/*, depois de conferida a sessão.
  */
-
-function Aviso({ titulo, children }: { titulo: string; children: React.ReactNode }) {
-  return (
-    <div className="mx-auto max-w-md space-y-4 rounded-xl border bg-card p-6 text-center">
-      <h2 className="font-anek text-xl font-bold text-foreground">{titulo}</h2>
-      {children}
-    </div>
-  );
-}
-
-const texto = "text-sm font-roboto text-muted-foreground";
 
 export default function ResultadosPage() {
   const estatico = semServidor();
@@ -38,17 +29,19 @@ export default function ResultadosPage() {
     if (!estatico) void verificar();
   }, [estatico, verificar]);
 
+  const fechar = useCallback(() => setEstado("fechada"), []);
+
   const encerrar = async () => {
     const saiu = await sair();
     setErroAoSair(!saiu);
-    if (saiu) setEstado("fechada");
+    if (saiu) fechar();
   };
 
   let conteudo: React.ReactNode;
   if (estatico) {
     conteudo = (
       <Aviso titulo="Esta área abre em outro endereço">
-        <p className={texto}>Os resultados ficam protegidos por senha na versão da Central publicada na Vercel.</p>
+        <p className={TEXTO}>Os resultados ficam protegidos por senha na versão da Central publicada na Vercel.</p>
         <Button asChild>
           <a href={URL_RESULTADOS_VERCEL}>
             Abrir resultados
@@ -58,34 +51,30 @@ export default function ResultadosPage() {
       </Aviso>
     );
   } else if (estado === "carregando") {
-    conteudo = (
-      <p role="status" className={`${texto} text-center`}>
-        Conferindo seu acesso…
-      </p>
-    );
+    conteudo = <Carregando>Conferindo seu acesso…</Carregando>;
   } else if (estado === "fechada") {
     conteudo = <EntradaResultados onEntrar={() => setEstado("aberta")} />;
   } else if (estado === "aberta") {
     conteudo = (
-      <Aviso titulo="Nenhum resultado publicado ainda">
-        <p className={texto}>Os resultados por produto e os dashboards da Escola vão aparecer aqui.</p>
+      <>
         {erroAoSair && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="mb-4 text-sm text-destructive">
             Não foi possível sair agora. Tente de novo.
           </p>
         )}
-      </Aviso>
+        <PainelResultados onSessaoEncerrada={fechar} />
+      </>
     );
   } else if (estado === "nao-configurada") {
     conteudo = (
       <Aviso titulo="Área ainda fechada">
-        <p className={texto}>Falta cadastrar a senha de acesso no projeto da Central na Vercel.</p>
+        <p className={TEXTO}>Falta cadastrar a senha de acesso no projeto da Central na Vercel.</p>
       </Aviso>
     );
   } else {
     conteudo = (
       <Aviso titulo="Não foi possível conferir seu acesso">
-        <p className={texto}>Verifique sua conexão e tente de novo.</p>
+        <p className={TEXTO}>Verifique sua conexão e tente de novo.</p>
         <Button onClick={verificar}>Tentar de novo</Button>
       </Aviso>
     );
